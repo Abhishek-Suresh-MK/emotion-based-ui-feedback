@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Home Page</h1>
+        <p>Welcome to our emotion-aware UI demo.</p>
+        <a href="/profile" class="btn">Go to Profile</a>
+        <a href="/" class="btn">Back to Main</a>
+    </div>
+    <script>
+  fetch("/update_current_page", {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain"
+    },
+    body: window.location.pathname
+  });
+</script>
+<script src="{{ url_for('static', filename='js/page_tracker.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Checkout Page</h1>
+        <p>Proceed to complete your purchase.</p>
+        <button class="btn">Pay Now</button>
+        <a href="/" class="btn">Back to Main</a>
+    </div>
+    <script>
+  fetch("/update_current_page", {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain"
+    },
+    body: window.location.pathname
+  });
+</script>
+<script src="{{ url_for('static', filename='js/page_tracker.js') }}"></script>
+
+</body>
+</html>
